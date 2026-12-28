@@ -11,7 +11,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       background: linear-gradient(135deg, #fff8eb 0%, #e6fffa 50%, #ebf8ff 100%);
-      min-height: 100vh; color: #2d3748; padding-bottom: 36px; overflow-x: hidden;
+      min-height: 100vh; color: #2d3748; padding-bottom: 24px; overflow-x: hidden;
     }
 
     /* बड़ा और सुंदर मोबाइल डैशबोर्ड */
@@ -54,6 +54,52 @@
     }
     .tab-btn.active { background: #ff6b6b; color: white; }
 
+    /* 🎯 फुल-स्क्रीन रीडिंग मोड (किताब खुलने पर ऊपर का सारा हिस्सा छिपाने के लिए) */
+    body.reading-mode {
+      padding-bottom: 0;
+      overflow: hidden;
+    }
+    body.reading-mode header,
+    body.reading-mode .top-bar,
+    body.reading-mode .nav-tabs {
+      display: none !important;
+    }
+    body.reading-mode .container {
+      padding: 10px 10px 12px;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.reading-mode #reader.active {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      height: 100%;
+    }
+    body.reading-mode .back-shelf-btn {
+      align-self: flex-start;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+    body.reading-mode .book-stage {
+      flex: 1;
+      height: auto;
+      max-width: 100%;
+      width: 100%;
+      margin: 0;
+    }
+    body.reading-mode .flip-controls {
+      max-width: 100%;
+      width: 100%;
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+    body.reading-mode .swipe-hint {
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
     .container { max-width: 100%; margin: 0 auto; padding: 0 14px; }
     .section { display: none; }
     .section.active { display: block; animation: fadeIn 0.25s ease; }
@@ -89,35 +135,36 @@
 
     .back-shelf-btn {
       background: #64748b; color: white; border: none; padding: 8px 16px;
-      border-radius: 18px; font-size: 0.9rem; font-weight: bold; cursor: pointer;
-      margin-bottom: 12px;
+      border-radius: 18px; font-size: 0.92rem; font-weight: bold; cursor: pointer;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
     }
 
     /* असली 3D दो-पन्नों वाली किताब — धीमे और मुड़े हुए पन्ने के साथ */
     .book-stage {
       perspective: 2200px;
       width: 100%;
-      max-width: 400px;
-      height: 420px;
+      max-width: 440px;
+      height: 70vh;
       margin: 0 auto;
       position: relative;
     }
     .book-layer {
       position: absolute;
       inset: 0;
-      border-radius: 10px 22px 22px 10px;
-      border-left: 14px solid #e63946;
+      border-radius: 12px 24px 24px 12px;
+      border-left: 16px solid #e63946;
       border-right: 4px solid #f1e8d2;
       border-top: 2px solid #f1e8d2;
       border-bottom: 5px solid #e2d5b5;
       background: #fffdf5;
-      padding: 20px 16px;
+      padding: 26px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       text-align: center;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.14), inset 10px 0 16px rgba(0,0,0,0.06);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.16), inset 10px 0 16px rgba(0,0,0,0.06);
       user-select: none;
       touch-action: pan-y;
       overflow: hidden;
@@ -127,9 +174,7 @@
       opacity: 0.96;
       transition: filter 0.9s ease;
     }
-    .under-page.dimmed {
-      filter: brightness(0.92);
-    }
+    .under-page.dimmed { filter: brightness(0.92); }
     .flip-page {
       z-index: 2;
       transform-origin: left center;
@@ -172,47 +217,46 @@
     .flip-page.turning-prev-start::after { opacity: 1; transition: none; }
 
     .page-badge {
-      position: absolute; top: 10px; right: 14px;
-      font-size: 0.82rem; color: #94a3b8; font-weight: bold;
+      position: absolute; top: 12px; right: 16px;
+      font-size: 0.9rem; color: #94a3b8; font-weight: bold;
     }
     .color-circle {
-      width: 115px; height: 115px; border-radius: 50%;
-      margin: 10px auto; border: 5px solid white;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+      width: 160px; height: 160px; border-radius: 50%;
+      margin: 10px auto; border: 6px solid white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
     }
-    .big-letter { font-size: 3.3rem; font-weight: 900; color: #e63946; line-height: 1.15; margin-top: 8px; }
-    .big-emoji { font-size: 5.8rem; line-height: 1.15; margin: 6px 0; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.12)); }
-    /* ऑनलाइन हाई-क्वालिटी चित्र के लिए स्टाइल */
+    .big-letter { font-size: 4.4rem; font-weight: 900; color: #e63946; line-height: 1.1; margin-top: 10px; }
+    .big-emoji { font-size: 7.5rem; line-height: 1.15; margin: 6px 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12)); }
     .visual-img {
-      width: 145px;
-      height: 145px;
+      width: 210px;
+      height: 210px;
       object-fit: contain;
       margin: 4px auto;
-      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.14));
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.15));
       display: block;
     }
-    .big-word { font-size: 1.45rem; font-weight: 800; color: #1e3a8a; }
-    .sub-word { font-size: 1rem; font-weight: 600; color: #475569; margin-top: 2px; }
+    .big-word { font-size: 1.85rem; font-weight: 800; color: #1e3a8a; }
+    .sub-word { font-size: 1.1rem; font-weight: 600; color: #475569; margin-top: 4px; }
     .story-text {
-      font-size: 1.15rem; font-weight: 700; color: #1e293b; line-height: 1.5; margin: 8px 0;
-      background: #fff7ed; padding: 10px 14px; border-radius: 14px; width: 100%;
+      font-size: 1.3rem; font-weight: 700; color: #1e293b; line-height: 1.5; margin: 8px 0;
+      background: #fff7ed; padding: 14px 16px; border-radius: 16px; width: 100%;
     }
     .speak-btn {
-      background: #10b981; color: white; border: none; padding: 10px 24px;
-      border-radius: 25px; font-size: 1rem; font-weight: bold; cursor: pointer;
-      box-shadow: 0 4px 10px rgba(16,185,129,0.35); margin-top: 6px;
+      background: #10b981; color: white; border: none; padding: 12px 28px;
+      border-radius: 28px; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16,185,129,0.35); margin-top: 6px;
     }
     .flip-controls {
       display: flex; justify-content: space-between; align-items: center;
-      max-width: 400px; margin: 14px auto 0; gap: 10px;
+      max-width: 440px; margin: 12px auto 0; gap: 10px;
     }
     .flip-btn {
-      flex: 1; padding: 12px; border: none; border-radius: 14px;
-      background: #3b82f6; color: white; font-size: 1rem; font-weight: bold;
+      flex: 1; padding: 13px; border: none; border-radius: 16px;
+      background: #3b82f6; color: white; font-size: 1.05rem; font-weight: bold;
       cursor: pointer; box-shadow: 0 4px 10px rgba(59,130,246,0.3);
     }
     .flip-btn:disabled { background: #cbd5e1; box-shadow: none; }
-    .swipe-hint { text-align: center; font-size: 0.82rem; color: #64748b; margin-top: 8px; }
+    .swipe-hint { text-align: center; font-size: 0.8rem; color: #64748b; margin-top: 6px; }
 
     .game-box {
       background: white; border-radius: 22px; padding: 22px 16px;
@@ -456,7 +500,6 @@
       }
     }
 
-    // ऑनलाइन इमोजी को हाई-क्वालिटी चित्र (Google Noto Emoji CDN) में बदलने वाला फंक्शन
     function emojiToNotoUrl(emoji) {
       try {
         const codePoints = Array.from(emoji)
@@ -469,12 +512,10 @@
       }
     }
 
-    // ऑनलाइन + ऑफ़लाइन दोनों के लिए स्मार्ट चित्र रेंडरर
     function renderVisualHtml(p) {
       if (p.color) {
         return `<div class="color-circle" style="background:${p.color};"></div>`;
       }
-      // यदि एक से ज़्यादा इमोजी हों (जैसे 🎈🎈🎈 या 🐦☀️), तो सीधे साफ़ इमोजी दिखाएँ
       const isSingleEmoji = Array.from(p.e).length <= 2 && !p.e.includes(' ');
       if (isSingleEmoji) {
         const imgUrl = emojiToNotoUrl(p.e);
@@ -487,7 +528,6 @@
       return `<div class="big-emoji">${p.e}</div>`;
     }
 
-    // सभी किताबें (चेहरे की जगह ज़्यादातर 'पूरे शरीर' वाले इमोजी का उपयोग)
     const books = {
       hindi: { lang: 'hi-IN', pages: [
         { t:'अ', e:'🍎', b:'अ से अनार', s:'अ से अनार' }, { t:'आ', e:'🥭', b:'आ से आम', s:'आ से आम' },
@@ -611,12 +651,14 @@
     function openBook(key) {
       currentBookKey = key;
       currentPageIdx = 0;
+      document.body.classList.add('reading-mode'); // 🎯 फुल-स्क्रीन रीडिंग मोड चालू
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.getElementById('reader').classList.add('active');
       renderPage(false);
     }
 
     function backToShelf() {
+      document.body.classList.remove('reading-mode'); // डैशबोर्ड वापस लाएँ
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.getElementById('shelf').classList.add('active');
     }
@@ -697,6 +739,7 @@
     }, { passive: true });
 
     function openTab(id, btn) {
+      document.body.classList.remove('reading-mode');
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
