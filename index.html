@@ -98,7 +98,7 @@
       perspective: 2200px;
       width: 100%;
       max-width: 400px;
-      height: 410px;
+      height: 420px;
       margin: 0 auto;
       position: relative;
     }
@@ -140,7 +140,6 @@
         box-shadow 1.15s cubic-bezier(0.35, 0.08, 0.25, 1),
         border-radius 1.15s ease;
     }
-    /* मुड़ने पर पन्ने पर काग़ज़ जैसी छाया (Curl highlight) */
     .flip-page::after {
       content: '';
       position: absolute;
@@ -162,9 +161,7 @@
       border-bottom-right-radius: 38px;
       box-shadow: -22px 18px 38px rgba(0,0,0,0.30), inset -18px 0 28px rgba(0,0,0,0.14);
     }
-    .flip-page.turning-next::after {
-      opacity: 1;
-    }
+    .flip-page.turning-next::after { opacity: 1; }
     .flip-page.turning-prev-start {
       transform: rotateY(-172deg) skewY(-8deg) scaleX(0.94);
       border-top-right-radius: 56px;
@@ -172,22 +169,28 @@
       box-shadow: -22px 18px 38px rgba(0,0,0,0.30);
       transition: none;
     }
-    .flip-page.turning-prev-start::after {
-      opacity: 1;
-      transition: none;
-    }
+    .flip-page.turning-prev-start::after { opacity: 1; transition: none; }
 
     .page-badge {
       position: absolute; top: 10px; right: 14px;
       font-size: 0.82rem; color: #94a3b8; font-weight: bold;
     }
     .color-circle {
-      width: 110px; height: 110px; border-radius: 50%;
+      width: 115px; height: 115px; border-radius: 50%;
       margin: 10px auto; border: 5px solid white;
       box-shadow: 0 6px 16px rgba(0,0,0,0.18);
     }
-    .big-letter { font-size: 3.4rem; font-weight: 900; color: #e63946; line-height: 1.15; margin-top: 10px; }
-    .big-emoji { font-size: 5.5rem; line-height: 1.15; margin: 8px 0; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.12)); }
+    .big-letter { font-size: 3.3rem; font-weight: 900; color: #e63946; line-height: 1.15; margin-top: 8px; }
+    .big-emoji { font-size: 5.8rem; line-height: 1.15; margin: 6px 0; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.12)); }
+    /* ऑनलाइन हाई-क्वालिटी चित्र के लिए स्टाइल */
+    .visual-img {
+      width: 145px;
+      height: 145px;
+      object-fit: contain;
+      margin: 4px auto;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.14));
+      display: block;
+    }
     .big-word { font-size: 1.45rem; font-weight: 800; color: #1e3a8a; }
     .sub-word { font-size: 1rem; font-weight: 600; color: #475569; margin-top: 2px; }
     .story-text {
@@ -197,7 +200,7 @@
     .speak-btn {
       background: #10b981; color: white; border: none; padding: 10px 24px;
       border-radius: 25px; font-size: 1rem; font-weight: bold; cursor: pointer;
-      box-shadow: 0 4px 10px rgba(16,185,129,0.35); margin-top: 8px;
+      box-shadow: 0 4px 10px rgba(16,185,129,0.35); margin-top: 6px;
     }
     .flip-controls {
       display: flex; justify-content: space-between; align-items: center;
@@ -293,19 +296,18 @@
         <div class="book-card" style="border-color:#3b82f6;" onclick="openBook('english')"><span class="icon">🔤</span><span class="title">A to Z बुक</span><span class="sub">अंग्रेज़ी अक्षर</span></div>
         <div class="book-card" style="border-color:#f59e0b;" onclick="openBook('numbers')"><span class="icon">1️⃣</span><span class="title">गिनती (1–20)</span><span class="sub">हिंदी व इंग्लिश</span></div>
         <div class="book-card" style="border-color:#10b981;" onclick="openBook('birds')"><span class="icon">🦜</span><span class="title">पक्षी</span><span class="sub">नाम और पहचान</span></div>
-        <div class="book-card" style="border-color:#8b5cf6;" onclick="openBook('animals')"><span class="icon">🦁</span><span class="title">जानवर</span><span class="sub">पालतू व जंगली</span></div>
+        <div class="book-card" style="border-color:#8b5cf6;" onclick="openBook('animals')"><span class="icon">🐘</span><span class="title">जानवर</span><span class="sub">पालतू व जंगली</span></div>
         <div class="book-card" style="border-color:#ec4899;" onclick="openBook('colors')"><span class="icon">🎨</span><span class="title">रंगों की दुनिया</span><span class="sub">10 मुख्य रंग</span></div>
         <div class="book-card" style="border-color:#06b6d4;" onclick="openBook('vehicles')"><span class="icon">🚆</span><span class="title">यातायात के साधन</span><span class="sub">गाड़ी, बस, जहाज़</span></div>
         <div class="book-card" style="border-color:#84cc16;" onclick="openBook('vegetables')"><span class="icon">🥕</span><span class="title">सब्ज़ियाँ</span><span class="sub">ताज़ी सब्ज़ियाँ</span></div>
         <div class="book-card" style="border-color:#f97316;" onclick="openBook('fruits')"><span class="icon">🥭</span><span class="title">फल</span><span class="sub">मीठे फल</span></div>
-        <div class="book-card" style="border-color:#6366f1;" onclick="openBook('story')"><span class="icon">🐦</span><span class="title">प्यासा कौआ</span><span class="sub">चित्र-कहानी</span></div>
+        <div class="book-card" style="border-color:#6366f1;" onclick="openBook('story')"><span class="icon">🐦‍⬛</span><span class="title">प्यासा कौआ</span><span class="sub">चित्र-कहानी</span></div>
       </div>
     </div>
 
     <div id="reader" class="section">
       <button class="back-shelf-btn" onclick="backToShelf()">⬅️ सभी किताबें देखें</button>
       <div class="book-stage" id="bookStage">
-        <!-- नीचे वाला पन्ना (जो पलटते समय दिखाई देगा) -->
         <div id="underPage" class="book-layer under-page">
           <div id="upageNum" class="page-badge">पन्ना 2</div>
           <div id="upageTop" class="big-letter">आ</div>
@@ -317,7 +319,6 @@
           <button class="speak-btn" type="button">🔊 बोलकर सुनें</button>
         </div>
 
-        <!-- ऊपर वाला असली मुड़ने वाला पन्ना -->
         <div id="bookPage" class="book-layer flip-page">
           <div id="pageNum" class="page-badge">पन्ना 1 / 1</div>
           <div id="pageTop" class="big-letter">अ</div>
@@ -455,6 +456,38 @@
       }
     }
 
+    // ऑनलाइन इमोजी को हाई-क्वालिटी चित्र (Google Noto Emoji CDN) में बदलने वाला फंक्शन
+    function emojiToNotoUrl(emoji) {
+      try {
+        const codePoints = Array.from(emoji)
+          .map(char => char.codePointAt(0).toString(16))
+          .filter(cp => cp !== 'fe0f')
+          .join('_');
+        return `https://fonts.gstatic.com/s/e/notoemoji/latest/${codePoints}/512.webp`;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    // ऑनलाइन + ऑफ़लाइन दोनों के लिए स्मार्ट चित्र रेंडरर
+    function renderVisualHtml(p) {
+      if (p.color) {
+        return `<div class="color-circle" style="background:${p.color};"></div>`;
+      }
+      // यदि एक से ज़्यादा इमोजी हों (जैसे 🎈🎈🎈 या 🐦☀️), तो सीधे साफ़ इमोजी दिखाएँ
+      const isSingleEmoji = Array.from(p.e).length <= 2 && !p.e.includes(' ');
+      if (isSingleEmoji) {
+        const imgUrl = emojiToNotoUrl(p.e);
+        return `
+          <img class="visual-img" src="${imgUrl}" alt="${p.b}"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="big-emoji" style="display:none;">${p.e}</div>
+        `;
+      }
+      return `<div class="big-emoji">${p.e}</div>`;
+    }
+
+    // सभी किताबें (चेहरे की जगह ज़्यादातर 'पूरे शरीर' वाले इमोजी का उपयोग)
     const books = {
       hindi: { lang: 'hi-IN', pages: [
         { t:'अ', e:'🍎', b:'अ से अनार', s:'अ से अनार' }, { t:'आ', e:'🥭', b:'आ से आम', s:'आ से आम' },
@@ -463,7 +496,7 @@
         { t:'ए', e:'🦶', b:'ए से एड़ी', s:'ए से एड़ी' }, { t:'ऐ', e:'👓', b:'ऐ से ऐनक', s:'ऐ से ऐनक' },
         { t:'ओ', e:'🥣', b:'ओ से ओखली', s:'ओ से ओखली' }, { t:'औ', e:'👩', b:'औ से औरत', s:'औ से औरत' },
         { t:'अं', e:'🍇', b:'अं से अंगूर', s:'अं से अंगूर' }, { t:'क', e:'🕊️', b:'क से कबूतर', s:'क से कबूतर' },
-        { t:'ख', e:'🐰', b:'ख से खरगोश', s:'ख से खरगोश' }, { t:'ग', e:'🐄', b:'ग से गाय', s:'ग से गाय' },
+        { t:'ख', e:'🐇', b:'ख से खरगोश', s:'ख से खरगोश' }, { t:'ग', e:'🐄', b:'ग से गाय', s:'ग से गाय' },
         { t:'घ', e:'🏠', b:'घ से घर', s:'घ से घर' }, { t:'च', e:'🌙', b:'च से चाँद', s:'च से चाँद' },
         { t:'छ', e:'☂️', b:'छ से छतरी', s:'छ से छतरी' }, { t:'ज', e:'🚢', b:'ज से जहाज', s:'ज से जहाज' },
         { t:'झ', e:'🚩', b:'झ से झंडा', s:'झ से झंडा' }, { t:'ट', e:'🍅', b:'ट से टमाटर', s:'ट से टमाटर' },
@@ -479,15 +512,15 @@
       ]},
       english: { lang: 'en-IN', pages: [
         { t:'A', e:'🍎', b:'A for Apple', s:'A for Apple' }, { t:'B', e:'⚽', b:'B for Ball', s:'B for Ball' },
-        { t:'C', e:'🐱', b:'C for Cat', s:'C for Cat' }, { t:'D', e:'🐶', b:'D for Dog', s:'D for Dog' },
+        { t:'C', e:'🐈', b:'C for Cat', s:'C for Cat' }, { t:'D', e:'🐕', b:'D for Dog', s:'D for Dog' },
         { t:'E', e:'🐘', b:'E for Elephant', s:'E for Elephant' }, { t:'F', e:'🐟', b:'F for Fish', s:'F for Fish' },
         { t:'G', e:'🍇', b:'G for Grapes', s:'G for Grapes' }, { t:'H', e:'🏠', b:'H for House', s:'H for House' },
         { t:'I', e:'🍦', b:'I for Ice-cream', s:'I for Ice cream' }, { t:'J', e:'🫙', b:'J for Jug', s:'J for Jug' },
         { t:'K', e:'🪁', b:'K for Kite', s:'K for Kite' }, { t:'L', e:'🦁', b:'L for Lion', s:'L for Lion' },
         { t:'M', e:'🥭', b:'M for Mango', s:'M for Mango' }, { t:'N', e:'🪹', b:'N for Nest', s:'N for Nest' },
         { t:'O', e:'🍊', b:'O for Orange', s:'O for Orange' }, { t:'P', e:'🦜', b:'P for Parrot', s:'P for Parrot' },
-        { t:'Q', e:'👑', b:'Q for Queen', s:'Q for Queen' }, { t:'R', e:'🐰', b:'R for Rabbit', s:'R for Rabbit' },
-        { t:'S', e:'☀️', b:'S for Sun', s:'S for Sun' }, { t:'T', e:'🐯', b:'T for Tiger', s:'T for Tiger' },
+        { t:'Q', e:'👑', b:'Q for Queen', s:'Q for Queen' }, { t:'R', e:'🐇', b:'R for Rabbit', s:'R for Rabbit' },
+        { t:'S', e:'☀️', b:'S for Sun', s:'S for Sun' }, { t:'T', e:'🐅', b:'T for Tiger', s:'T for Tiger' },
         { t:'U', e:'☂️', b:'U for Umbrella', s:'U for Umbrella' }, { t:'V', e:'🚐', b:'V for Van', s:'V for Van' },
         { t:'W', e:'⌚', b:'W for Watch', s:'W for Watch' }, { t:'X', e:'🎄', b:'X for Xmas Tree', s:'X for Xmas Tree' },
         { t:'Y', e:'⛵', b:'Y for Yacht', s:'Y for Yacht' }, { t:'Z', e:'🦓', b:'Z for Zebra', s:'Z for Zebra' }
@@ -516,14 +549,14 @@
       ]},
       animals: { lang: 'hi-IN', pages: [
         { t:'जानवर', e:'🐄', b:'गाय (Cow)', sub:'गाय हमें मीठा दूध देती है।', s:'गाय। गाय हमें दूध देती है।' },
-        { t:'जानवर', e:'🐶', b:'कुत्ता (Dog)', sub:'कुत्ता एक वफ़ादार दोस्त है।', s:'कुत्ता।' },
-        { t:'जानवर', e:'🐱', b:'बिल्ली (Cat)', sub:'बिल्ली म्याऊँ-म्याऊँ करती है।', s:'बिल्ली।' },
+        { t:'जानवर', e:'🐕', b:'कुत्ता (Dog)', sub:'कुत्ता एक वफ़ादार दोस्त है।', s:'कुत्ता।' },
+        { t:'जानवर', e:'🐈', b:'बिल्ली (Cat)', sub:'बिल्ली म्याऊँ-म्याऊँ करती है।', s:'बिल्ली।' },
         { t:'जानवर', e:'🐘', b:'हाथी (Elephant)', sub:'सबसे बड़ा ज़मीनी जानवर।', s:'हाथी।' },
         { t:'जानवर', e:'🦁', b:'शेर (Lion)', sub:'शेर जंगल का राजा होता है।', s:'शेर। शेर जंगल का राजा होता है।' },
-        { t:'जानवर', e:'🐯', b:'बाघ (Tiger)', sub:'बाघ हमारा राष्ट्रीय पशु है।', s:'बाघ। बाघ हमारा राष्ट्रीय पशु है।' },
+        { t:'जानवर', e:'🐅', b:'बाघ (Tiger)', sub:'बाघ हमारा राष्ट्रीय पशु है।', s:'बाघ। बाघ हमारा राष्ट्रीय पशु है।' },
         { t:'जानवर', e:'🐒', b:'बंदर (Monkey)', sub:'बंदर पेड़ों पर उछलता है।', s:'बंदर।' },
-        { t:'जानवर', e:'🐰', b:'खरगोश (Rabbit)', sub:'खरगोश बहुत तेज़ दौड़ता है।', s:'खरगोश।' },
-        { t:'जानवर', e:'🐴', b:'घोड़ा (Horse)', sub:'घोड़ा सवारी के काम आता है।', s:'घोड़ा।' },
+        { t:'जानवर', e:'🐇', b:'खरगोश (Rabbit)', sub:'खरगोश बहुत तेज़ दौड़ता है।', s:'खरगोश।' },
+        { t:'जानवर', e:'🐎', b:'घोड़ा (Horse)', sub:'घोड़ा सवारी के काम आता है।', s:'घोड़ा।' },
         { t:'जानवर', e:'🦒', b:'जिराफ़ (Giraffe)', sub:'गर्दन सबसे लंबी होती है।', s:'जिराफ़।' }
       ]},
       colors: { lang: 'hi-IN', pages: [
@@ -592,10 +625,7 @@
       const p = book.pages[idx];
       document.getElementById(prefix + 'pageNum').innerText = `पन्ना ${idx + 1} / ${book.pages.length}`;
       document.getElementById(prefix + 'pageTop').innerText = p.t;
-      const vis = document.getElementById(prefix + 'pageVisual');
-      vis.innerHTML = p.color
-        ? `<div class="color-circle" style="background:${p.color};"></div>`
-        : `<div class="big-emoji">${p.e}</div>`;
+      document.getElementById(prefix + 'pageVisual').innerHTML = renderVisualHtml(p);
       const bottomEl = document.getElementById(prefix + 'pageBottom');
       bottomEl.innerText = p.b;
       bottomEl.className = p.isStory ? 'story-text' : 'big-word';
