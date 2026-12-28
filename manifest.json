@@ -1,1 +1,21 @@
-
+{
+  "name": "नन्ही पाठशाला - खेल-खेल में सीखें",
+  "short_name": "नन्ही पाठशाला",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff8eb",
+  "theme_color": "#ff6b6b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
