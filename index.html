@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-KJZ22J96"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>नन्ही पाठशाला - खेल-खेल में सीखें</title>
@@ -54,7 +62,7 @@
     }
     .tab-btn.active { background: #ff6b6b; color: white; }
 
-    /* 🎯 फुल-स्क्रीन रीडिंग मोड (किताब खुलने पर ऊपर का सारा हिस्सा छिपाने के लिए) */
+    /* फुल-स्क्रीन रीडिंग मोड */
     body.reading-mode {
       padding-bottom: 0;
       overflow: hidden;
@@ -105,7 +113,6 @@
     .section.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* बड़े, रंगीन और अलग-अलग लाइन वाले कार्ड */
     .shelf-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -651,14 +658,14 @@
     function openBook(key) {
       currentBookKey = key;
       currentPageIdx = 0;
-      document.body.classList.add('reading-mode'); // 🎯 फुल-स्क्रीन रीडिंग मोड चालू
+      document.body.classList.add('reading-mode');
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.getElementById('reader').classList.add('active');
       renderPage(false);
     }
 
     function backToShelf() {
-      document.body.classList.remove('reading-mode'); // डैशबोर्ड वापस लाएँ
+      document.body.classList.remove('reading-mode');
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.getElementById('shelf').classList.add('active');
     }
