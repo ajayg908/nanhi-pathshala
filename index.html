@@ -76,26 +76,53 @@
       border-radius: 16px; font-size: 0.82rem; font-weight: bold; cursor: pointer;
       margin-bottom: 10px;
     }
-    .book-stage { perspective: 1400px; width: 100%; max-width: 400px; margin: 0 auto; }
-    .book-page {
-      background: #fffdf5;
+
+    /* असली 3D दो-पन्नों वाली किताब */
+    .book-stage {
+      perspective: 1800px;
+      width: 100%;
+      max-width: 400px;
+      height: 410px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .book-layer {
+      position: absolute;
+      inset: 0;
       border-radius: 10px 22px 22px 10px;
       border-left: 14px solid #e63946;
       border-right: 4px solid #f1e8d2;
       border-top: 2px solid #f1e8d2;
       border-bottom: 5px solid #e2d5b5;
-      min-height: 390px;
+      background: #fffdf5;
       padding: 20px 16px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       text-align: center;
-      box-shadow: 0 14px 28px rgba(0,0,0,0.14), inset 8px 0 14px rgba(0,0,0,0.06);
-      position: relative;
-      transform-origin: left center;
-      transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.28s;
-      user-select: none; touch-action: pan-y;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.14), inset 10px 0 16px rgba(0,0,0,0.06);
+      user-select: none;
+      touch-action: pan-y;
     }
-    .book-page.flip-next { transform: rotateY(-38deg) translateX(-18px); opacity: 0.2; }
-    .book-page.flip-prev { transform: rotateY(38deg) translateX(18px); opacity: 0.2; }
+    .under-page {
+      z-index: 1;
+      opacity: 0.96;
+    }
+    .flip-page {
+      z-index: 2;
+      transform-origin: left center;
+      backface-visibility: hidden;
+      transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.65s ease;
+    }
+    .flip-page.turning-next {
+      transform: rotateY(-170deg);
+      box-shadow: -12px 14px 28px rgba(0,0,0,0.28);
+    }
+    .flip-page.turning-prev-start {
+      transform: rotateY(-170deg);
+      transition: none;
+    }
 
     .page-badge {
       position: absolute; top: 10px; right: 14px;
@@ -190,447 +217,4 @@
 
   <header>
     <h1>📚 नन्ही पाठशाला</h1>
-    <p>किताब की तरह पन्ना पलटें और खेल-खेल में सीखें</p>
-    <span class="safe-badge">🔒 सुरक्षित • कोई विज्ञापन या YouTube भटकाव नहीं</span>
-  </header>
-
-  <div class="top-bar">
-    <div class="score-pill">⭐ <span id="starCount">0</span> स्टार्स</div>
-    <button class="parent-btn" onclick="openParentLock()">👨‍👩‍👧 पेरेंट्स ज़ोन</button>
-  </div>
-
-  <div class="nav-tabs">
-    <button class="tab-btn active" onclick="openTab('shelf', this)">📚 किताबें</button>
-    <button class="tab-btn" onclick="openTab('math', this)">➕ आसान गणित</button>
-    <button class="tab-btn" onclick="openTab('cert', this)">🏆 सर्टिफिकेट</button>
-  </div>
-
-  <div class="container">
-
-    <div id="shelf" class="section active">
-      <div class="shelf-grid">
-        <div class="book-card" style="border-color:#ef4444;" onclick="openBook('hindi')"><span class="icon">अ</span><span class="title">हिंदी वर्णमाला</span><span class="sub">अ से ज्ञ</span></div>
-        <div class="book-card" style="border-color:#3b82f6;" onclick="openBook('english')"><span class="icon">🔤</span><span class="title">A to Z बुक</span><span class="sub">अंग्रेज़ी अक्षर</span></div>
-        <div class="book-card" style="border-color:#f59e0b;" onclick="openBook('numbers')"><span class="icon">1️⃣</span><span class="title">गिनती (1–20)</span><span class="sub">हिंदी व इंग्लिश</span></div>
-        <div class="book-card" style="border-color:#10b981;" onclick="openBook('birds')"><span class="icon">🦜</span><span class="title">पक्षी</span><span class="sub">नाम और पहचान</span></div>
-        <div class="book-card" style="border-color:#8b5cf6;" onclick="openBook('animals')"><span class="icon">🦁</span><span class="title">जानवर</span><span class="sub">पालतू व जंगली</span></div>
-        <div class="book-card" style="border-color:#ec4899;" onclick="openBook('colors')"><span class="icon">🎨</span><span class="title">रंगों की दुनिया</span><span class="sub">10 मुख्य रंग</span></div>
-        <div class="book-card" style="border-color:#06b6d4;" onclick="openBook('vehicles')"><span class="icon">🚆</span><span class="title">यातायात के साधन</span><span class="sub">गाड़ी, बस, जहाज़</span></div>
-        <div class="book-card" style="border-color:#84cc16;" onclick="openBook('vegetables')"><span class="icon">🥕</span><span class="title">सब्ज़ियाँ</span><span class="sub">ताज़ी सब्ज़ियाँ</span></div>
-        <div class="book-card" style="border-color:#f97316;" onclick="openBook('fruits')"><span class="icon">🥭</span><span class="title">फल</span><span class="sub">मीठे फल</span></div>
-        <div class="book-card" style="border-color:#6366f1;" onclick="openBook('story')"><span class="icon">🐦</span><span class="title">प्यासा कौआ</span><span class="sub">चित्र-कहानी</span></div>
-      </div>
-    </div>
-
-    <div id="reader" class="section">
-      <button class="back-shelf-btn" onclick="backToShelf()">⬅️ सभी किताबें देखें</button>
-      <div class="book-stage">
-        <div id="bookPage" class="book-page">
-          <div id="pageNum" class="page-badge">पन्ना 1 / 1</div>
-          <div id="pageTop" class="big-letter">अ</div>
-          <div id="pageVisual"></div>
-          <div>
-            <div id="pageBottom" class="big-word">अ से अनार</div>
-            <div id="pageSub" class="sub-word"></div>
-          </div>
-          <button class="speak-btn" onclick="speakCurrentPage()">🔊 बोलकर सुनें</button>
-        </div>
-      </div>
-      <div class="flip-controls">
-        <button id="prevBtn" class="flip-btn" onclick="turnPage(-1)">⬅️ पिछला</button>
-        <button id="nextBtn" class="flip-btn" onclick="turnPage(1)">अगला ➡️</button>
-      </div>
-      <div class="swipe-hint">💡 उंगली से दाएँ या बाएँ सरकाकर भी पन्ना पलट सकते हैं</div>
-    </div>
-
-    <div id="math" class="section">
-      <div class="game-box">
-        <h3 style="color:#4f46e5;">🧮 सही जवाब चुनें और स्टार जीतें</h3>
-        <div id="mathQuestion" class="math-display">2 + 3 = ?</div>
-        <div id="mathOptions" class="options-grid"></div>
-        <div id="mathFeedback" class="feedback"></div>
-        <button class="next-btn" onclick="loadMath()">अगला सवाल ➡️</button>
-      </div>
-    </div>
-
-    <div id="cert" class="section">
-      <div class="game-box">
-        <h3 style="color:#b45309;">🏆 सुपरस्टार सर्टिफिकेट</h3>
-        <input id="childNameInput" class="input-box" type="text" placeholder="यहाँ बच्चे का नाम लिखें (जैसे: अयांश)" oninput="updateCert()" />
-        <div class="cert-card">
-          <div style="font-size:2.4rem;">🌟🏆🌟</div>
-          <h3>सुपरस्टार सर्टिफिकेट</h3>
-          <p style="font-size:0.9rem; color:#475569;">यह सम्मान प्रदान किया जाता है:</p>
-          <div id="certChildName" class="cert-name">नन्हा सितारा</div>
-          <p style="font-size:0.95rem; color:#1e293b; margin-top:6px;">
-            नन्ही पाठशाला में पढ़ाई करके कुल <b><span id="certStars">0</span> स्टार्स</b> और <b><span id="certCorrect">0</span> सही जवाब</b> जीते!
-          </p>
-          <p style="font-size:0.78rem; color:#64748b; margin-top:10px;">शाबाश! ऐसे ही रोज़ 10 मिनट सीखते रहें।</p>
-        </div>
-        <p style="font-size:0.78rem; color:#64748b; margin-top:10px;">📸 इसका स्क्रीनशॉट लेकर WhatsApp स्टेटस पर शेयर करें!</p>
-      </div>
-    </div>
-
-  </div>
-
-  <div id="parentModal" class="modal-bg">
-    <div class="modal-card">
-      <div id="lockScreen">
-        <h3 style="color:#4f46e5; margin-bottom:8px;">🔒 केवल पेरेंट्स के लिए</h3>
-        <p id="lockQuestion" style="font-size:1.3rem; font-weight:bold; margin:10px 0;">7 + 5 = ?</p>
-        <input id="lockAnswer" class="input-box" type="number" placeholder="सही जवाब लिखें" style="text-align:center;" />
-        <div style="display:flex; gap:8px; margin-top:10px;">
-          <button class="flip-btn" style="background:#94a3b8;" onclick="closeParentModal()">बंद करें</button>
-          <button class="flip-btn" style="background:#4f46e5;" onclick="checkParentLock()">खोलें</button>
-        </div>
-      </div>
-
-      <div id="parentPanel" style="display:none;">
-        <h3 style="color:#4f46e5; margin-bottom:8px;">👨‍👩‍👧 पेरेंट्स कंट्रोल पैनल</h3>
-        <p style="font-size:0.9rem; color:#475569; margin-bottom:10px;">
-          बच्चे ने अभी तक <b><span id="pStars">0</span> स्टार्स</b> और <b><span id="pCorrect">0</span> सही जवाब</b> जीते हैं।
-        </p>
-        <hr style="margin:10px 0; border:none; border-top:1px solid #e2e8f0;" />
-        <p style="font-weight:bold; font-size:0.95rem;">⏰ पढ़ाई ब्रेक टाइमर सेट करें:</p>
-        <div class="timer-row">
-          <button class="t-btn" onclick="startBreakTimer(5)">5 मिनट</button>
-          <button class="t-btn" onclick="startBreakTimer(10)">10 मिनट</button>
-          <button class="t-btn" onclick="startBreakTimer(15)">15 मिनट</button>
-        </div>
-        <div id="timerStatus" class="timer-status"></div>
-        <button class="flip-btn" style="background:#ef4444; margin-top:14px; width:100%;" onclick="closeParentModal()">बंद करें</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="breakModal" class="modal-bg">
-    <div class="modal-card">
-      <div style="font-size:4rem;">🌙✨</div>
-      <h2 style="color:#4f46e5; margin:8px 0;">शाबाश! आज की पढ़ाई पूरी हुई</h2>
-      <p style="font-size:1rem; color:#334155; margin-bottom:16px;">अब फोन मम्मी या पापा को दे दो और बाहर जाकर थोड़ा खेलो।</p>
-      <button class="flip-btn" style="background:#10b981; width:100%;" onclick="document.getElementById('breakModal').classList.remove('open')">ठीक है! 😊</button>
-    </div>
-  </div>
-
-  <script>
-    let stars = Number(localStorage.getItem('np_stars') || 0);
-    let correctTotal = Number(localStorage.getItem('np_correct') || 0);
-    const savedName = localStorage.getItem('np_child_name') || '';
-
-    function refreshScores() {
-      document.getElementById('starCount').innerText = stars;
-      document.getElementById('certStars').innerText = stars;
-      document.getElementById('certCorrect').innerText = correctTotal;
-      document.getElementById('pStars').innerText = stars;
-      document.getElementById('pCorrect').innerText = correctTotal;
-    }
-    refreshScores();
-
-    if (savedName) {
-      document.getElementById('childNameInput').value = savedName;
-      document.getElementById('certChildName').innerText = savedName;
-    }
-
-    function updateCert() {
-      const name = document.getElementById('childNameInput').value.trim() || 'नन्हा सितारा';
-      document.getElementById('certChildName').innerText = name;
-      localStorage.setItem('np_child_name', name);
-    }
-
-    function playFlipSound() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(220, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(80, ctx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.09);
-      } catch (e) {}
-    }
-
-    function speak(text, lang = 'hi-IN') {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const msg = new SpeechSynthesisUtterance(text);
-        msg.lang = lang;
-        msg.rate = 0.85;
-        window.speechSynthesis.speak(msg);
-      }
-    }
-
-    const books = {
-      hindi: { lang: 'hi-IN', pages: [
-        { t:'अ', e:'🍎', b:'अ से अनार', s:'अ से अनार' }, { t:'आ', e:'🥭', b:'आ से आम', s:'आ से आम' },
-        { t:'इ', e:'🌿', b:'इ से इमली', s:'इ से इमली' }, { t:'ई', e:'🎋', b:'ई से ईख', s:'ई से ईख' },
-        { t:'उ', e:'🦉', b:'उ से उल्लू', s:'उ से उल्लू' }, { t:'ऊ', e:'🧶', b:'ऊ से ऊन', s:'ऊ से ऊन' },
-        { t:'ए', e:'🦶', b:'ए से एड़ी', s:'ए से एड़ी' }, { t:'ऐ', e:'👓', b:'ऐ से ऐनक', s:'ऐ से ऐनक' },
-        { t:'ओ', e:'🥣', b:'ओ से ओखली', s:'ओ से ओखली' }, { t:'औ', e:'👩', b:'औ से औरत', s:'औ से औरत' },
-        { t:'अं', e:'🍇', b:'अं से अंगूर', s:'अं से अंगूर' }, { t:'क', e:'🕊️', b:'क से कबूतर', s:'क से कबूतर' },
-        { t:'ख', e:'🐰', b:'ख से खरगोश', s:'ख से खरगोश' }, { t:'ग', e:'🐄', b:'ग से गाय', s:'ग से गाय' },
-        { t:'घ', e:'🏠', b:'घ से घर', s:'घ से घर' }, { t:'च', e:'🌙', b:'च से चाँद', s:'च से चाँद' },
-        { t:'छ', e:'☂️', b:'छ से छतरी', s:'छ से छतरी' }, { t:'ज', e:'🚢', b:'ज से जहाज', s:'ज से जहाज' },
-        { t:'झ', e:'🚩', b:'झ से झंडा', s:'झ से झंडा' }, { t:'ट', e:'🍅', b:'ट से टमाटर', s:'ट से टमाटर' },
-        { t:'ड', e:'🥁', b:'ड से डमरू', s:'ड से डमरू' }, { t:'त', e:'🍉', b:'त से तरबूज़', s:'त से तरबूज़' },
-        { t:'थ', e:'🥛', b:'थ से थर्मस', s:'थ से थर्मस' }, { t:'द', e:'✒️', b:'द से दवात', s:'द से दवात' },
-        { t:'ध', e:'🏹', b:'ध से धनुष', s:'ध से धनुष' }, { t:'न', e:'🚰', b:'न से नल', s:'न से नल' },
-        { t:'प', e:'🪁', b:'प से पतंग', s:'प से पतंग' }, { t:'फ', e:'🍎', b:'फ से फल', s:'फ से फल' },
-        { t:'ब', e:'🦆', b:'ब से बत्तख', s:'ब से बत्तख' }, { t:'भ', e:'🐻', b:'भ से भालू', s:'भ से भालू' },
-        { t:'म', e:'🐟', b:'म से मछली', s:'म से मछली' }, { t:'र', e:'🛕', b:'र से रथ', s:'र से रथ' },
-        { t:'ल', e:'👧', b:'ल से लड़की', s:'ल से लड़की' }, { t:'श', e:'🦁', b:'श से शेर', s:'श से शेर' },
-        { t:'स', e:'🍊', b:'स से संतरा', s:'स से संतरा' }, { t:'ह', e:'🐘', b:'ह से हाथी', s:'ह से हाथी' },
-        { t:'ज्ञ', e:'📚', b:'ज्ञ से ज्ञानी', s:'ज्ञ से ज्ञानी' }
-      ]},
-      english: { lang: 'en-IN', pages: [
-        { t:'A', e:'🍎', b:'A for Apple', s:'A for Apple' }, { t:'B', e:'⚽', b:'B for Ball', s:'B for Ball' },
-        { t:'C', e:'🐱', b:'C for Cat', s:'C for Cat' }, { t:'D', e:'🐶', b:'D for Dog', s:'D for Dog' },
-        { t:'E', e:'🐘', b:'E for Elephant', s:'E for Elephant' }, { t:'F', e:'🐟', b:'F for Fish', s:'F for Fish' },
-        { t:'G', e:'🍇', b:'G for Grapes', s:'G for Grapes' }, { t:'H', e:'🏠', b:'H for House', s:'H for House' },
-        { t:'I', e:'🍦', b:'I for Ice-cream', s:'I for Ice cream' }, { t:'J', e:'🫙', b:'J for Jug', s:'J for Jug' },
-        { t:'K', e:'🪁', b:'K for Kite', s:'K for Kite' }, { t:'L', e:'🦁', b:'L for Lion', s:'L for Lion' },
-        { t:'M', e:'🥭', b:'M for Mango', s:'M for Mango' }, { t:'N', e:'🪹', b:'N for Nest', s:'N for Nest' },
-        { t:'O', e:'🍊', b:'O for Orange', s:'O for Orange' }, { t:'P', e:'🦜', b:'P for Parrot', s:'P for Parrot' },
-        { t:'Q', e:'👑', b:'Q for Queen', s:'Q for Queen' }, { t:'R', e:'🐰', b:'R for Rabbit', s:'R for Rabbit' },
-        { t:'S', e:'☀️', b:'S for Sun', s:'S for Sun' }, { t:'T', e:'🐯', b:'T for Tiger', s:'T for Tiger' },
-        { t:'U', e:'☂️', b:'U for Umbrella', s:'U for Umbrella' }, { t:'V', e:'🚐', b:'V for Van', s:'V for Van' },
-        { t:'W', e:'⌚', b:'W for Watch', s:'W for Watch' }, { t:'X', e:'🎄', b:'X for Xmas Tree', s:'X for Xmas Tree' },
-        { t:'Y', e:'⛵', b:'Y for Yacht', s:'Y for Yacht' }, { t:'Z', e:'🦓', b:'Z for Zebra', s:'Z for Zebra' }
-      ]},
-      numbers: { lang: 'hi-IN', pages: [
-        { t:'1', e:'☀️', b:'एक (One)', s:'एक' }, { t:'2', e:'👀', b:'दो (Two)', s:'दो' },
-        { t:'3', e:'🎈🎈🎈', b:'तीन (Three)', s:'तीन' }, { t:'4', e:'🍎🍎🍎🍎', b:'चार (Four)', s:'चार' },
-        { t:'5', e:'⭐⭐⭐⭐⭐', b:'पाँच (Five)', s:'पाँच' }, { t:'6', e:'🌸', b:'छह (Six)', s:'छह' },
-        { t:'7', e:'🌈', b:'सात (Seven)', s:'सात' }, { t:'8', e:'🍬', b:'आठ (Eight)', s:'आठ' },
-        { t:'9', e:'✏️', b:'नौ (Nine)', s:'नौ' }, { t:'10', e:'👐', b:'दस (Ten)', s:'दस' },
-        { t:'11', e:'🔢', b:'ग्यारह (Eleven)', s:'ग्यारह' }, { t:'12', e:'🔢', b:'बारह (Twelve)', s:'बारह' },
-        { t:'13', e:'🔢', b:'तेरह (Thirteen)', s:'तेरह' }, { t:'14', e:'🔢', b:'चौदह (Fourteen)', s:'चौदह' },
-        { t:'15', e:'🔢', b:'पंद्रह (Fifteen)', s:'पंद्रह' }, { t:'16', e:'🔢', b:'सोलह (Sixteen)', s:'सोलह' },
-        { t:'17', e:'🔢', b:'सत्रह (Seventeen)', s:'सत्रह' }, { t:'18', e:'🔢', b:'अठारह (Eighteen)', s:'अठारह' },
-        { t:'19', e:'🔢', b:'उन्नीस (Nineteen)', s:'उन्नीस' }, { t:'20', e:'🎉', b:'बीस (Twenty)', s:'बीस' }
-      ]},
-      birds: { lang: 'hi-IN', pages: [
-        { t:'पक्षी', e:'🦜', b:'तोता (Parrot)', sub:'तोता हरा होता है और मीठा बोलता है।', s:'तोता। तोता हरा होता है और मीठा बोलता है।' },
-        { t:'पक्षी', e:'🦚', b:'मोर (Peacock)', sub:'मोर हमारा राष्ट्रीय पक्षी है।', s:'मोर। मोर हमारा राष्ट्रीय पक्षी है।' },
-        { t:'पक्षी', e:'🕊️', b:'कबूतर (Pigeon)', sub:'कबूतर शांति का प्रतीक है।', s:'कबूतर। कबूतर शांति का प्रतीक है।' },
-        { t:'पक्षी', e:'🐦‍⬛', b:'कौआ (Crow)', sub:'कौआ काला होता है।', s:'कौआ। कौआ काला होता है और काँव काँव करता है।' },
-        { t:'पक्षी', e:'🦉', b:'उल्लू (Owl)', sub:'उल्लू रात में जागता है।', s:'उल्लू। उल्लू रात में जागता है।' },
-        { t:'पक्षी', e:'🦆', b:'बत्तख (Duck)', sub:'बत्तख पानी में तैरती है।', s:'बत्तख। बत्तख पानी में तैरती है।' },
-        { t:'पक्षी', e:'🐓', b:'मुर्गा (Rooster)', sub:'सुबह कुकड़ूँ-कूँ बोलता है।', s:'मुर्गा।' },
-        { t:'पक्षी', e:'🦅', b:'चील (Eagle)', sub:'चील बहुत ऊँचा उड़ती है।', s:'चील।' }
-      ]},
-      animals: { lang: 'hi-IN', pages: [
-        { t:'जानवर', e:'🐄', b:'गाय (Cow)', sub:'गाय हमें मीठा दूध देती है।', s:'गाय। गाय हमें दूध देती है।' },
-        { t:'जानवर', e:'🐶', b:'कुत्ता (Dog)', sub:'कुत्ता एक वफ़ादार दोस्त है।', s:'कुत्ता।' },
-        { t:'जानवर', e:'🐱', b:'बिल्ली (Cat)', sub:'बिल्ली म्याऊँ-म्याऊँ करती है।', s:'बिल्ली।' },
-        { t:'जानवर', e:'🐘', b:'हाथी (Elephant)', sub:'सबसे बड़ा ज़मीनी जानवर।', s:'हाथी।' },
-        { t:'जानवर', e:'🦁', b:'शेर (Lion)', sub:'शेर जंगल का राजा होता है।', s:'शेर। शेर जंगल का राजा होता है।' },
-        { t:'जानवर', e:'🐯', b:'बाघ (Tiger)', sub:'बाघ हमारा राष्ट्रीय पशु है।', s:'बाघ। बाघ हमारा राष्ट्रीय पशु है।' },
-        { t:'जानवर', e:'🐒', b:'बंदर (Monkey)', sub:'बंदर पेड़ों पर उछलता है।', s:'बंदर।' },
-        { t:'जानवर', e:'🐰', b:'खरगोश (Rabbit)', sub:'खरगोश बहुत तेज़ दौड़ता है।', s:'खरगोश।' },
-        { t:'जानवर', e:'🐴', b:'घोड़ा (Horse)', sub:'घोड़ा सवारी के काम आता है।', s:'घोड़ा।' },
-        { t:'जानवर', e:'🦒', b:'जिराफ़ (Giraffe)', sub:'गर्दन सबसे लंबी होती है।', s:'जिराफ़।' }
-      ]},
-      colors: { lang: 'hi-IN', pages: [
-        { t:'रंग', color:'#ef4444', b:'लाल (Red)', sub:'सेब और गुलाब जैसा', s:'लाल रंग' },
-        { t:'रंग', color:'#3b82f6', b:'नीला (Blue)', sub:'आसमान जैसा', s:'नीला रंग' },
-        { t:'रंग', color:'#eab308', b:'पीला (Yellow)', sub:'सूरज और केला जैसा', s:'पीला रंग' },
-        { t:'रंग', color:'#22c55e', b:'हरा (Green)', sub:'पत्तों जैसा', s:'हरा रंग' },
-        { t:'रंग', color:'#f97316', b:'नारंगी (Orange)', sub:'संतरे जैसा', s:'नारंगी रंग' },
-        { t:'रंग', color:'#ec4899', b:'गुलाबी (Pink)', sub:'कमल के फूल जैसा', s:'गुलाबी रंग' },
-        { t:'रंग', color:'#a855f7', b:'बैंगनी (Purple)', sub:'बैंगन जैसा', s:'बैंगनी रंग' },
-        { t:'रंग', color:'#ffffff', b:'सफ़ेद (White)', sub:'दूध और बर्फ़ जैसा', s:'सफ़ेद रंग' },
-        { t:'रंग', color:'#1e293b', b:'काला (Black)', sub:'कौए और बालों जैसा', s:'काला रंग' },
-        { t:'रंग', color:'#92400e', b:'भूरा (Brown)', sub:'चॉकलेट जैसा', s:'भूरा रंग' }
-      ]},
-      vehicles: { lang: 'hi-IN', pages: [
-        { t:'सवारी', e:'🚗', b:'कार (Car)', sub:'सड़क पर चलने वाली गाड़ी', s:'कार' },
-        { t:'सवारी', e:'🚌', b:'बस (Bus)', sub:'बहुत से लोग सफर करते हैं', s:'बस' },
-        { t:'सवारी', e:'🚆', b:'रेलगाड़ी (Train)', sub:'पटरी पर छुक-छुक चलती है', s:'रेलगाड़ी' },
-        { t:'सवारी', e:'🚲', b:'साइकिल (Bicycle)', sub:'पैडल से चलने वाली सवारी', s:'साइकिल' },
-        { t:'सवारी', e:'🏍️', b:'मोटरसाइकिल', sub:'दो पहियों वाली तेज़ गाड़ी', s:'मोटरसाइकिल' },
-        { t:'सवारी', e:'✈️', b:'हवाई जहाज़', sub:'आसमान में उड़ता है', s:'हवाई जहाज़' },
-        { t:'सवारी', e:'🚁', b:'हेलीकॉप्टर', sub:'ऊपर पंखे से उड़ता है', s:'हेलीकॉप्टर' },
-        { t:'सवारी', e:'⛵', b:'नाव (Boat)', sub:'पानी में तैरती है', s:'नाव' },
-        { t:'सवारी', e:'🚜', b:'ट्रैक्टर (Tractor)', sub:'खेतों में काम आता है', s:'ट्रैक्टर' },
-        { t:'सवारी', e:'🚑', b:'एम्बुलेंस', sub:'अस्पताल पहुँचाती है', s:'एम्बुलेंस' }
-      ]},
-      vegetables: { lang: 'hi-IN', pages: [
-        { t:'सब्ज़ी', e:'🥔', b:'आलू (Potato)', s:'आलू' }, { t:'सब्ज़ी', e:'🍅', b:'टमाटर (Tomato)', s:'टमाटर' },
-        { t:'सब्ज़ी', e:'🧅', b:'प्याज़ (Onion)', s:'प्याज़' }, { t:'सब्ज़ी', e:'🥕', b:'गाजर (Carrot)', s:'गाजर' },
-        { t:'सब्ज़ी', e:'🍆', b:'बैंगन (Brinjal)', s:'बैंगन' }, { t:'सब्ज़ी', e:'🫛', b:'मटर (Peas)', s:'मटर' },
-        { t:'सब्ज़ी', e:'🥦', b:'गोभी (Cauliflower)', s:'गोभी' }, { t:'सब्ज़ी', e:'🌶️', b:'मिर्च (Chilli)', s:'मिर्च' },
-        { t:'सब्ज़ी', e:'🥒', b:'खीरा (Cucumber)', s:'खीरा' }, { t:'सब्ज़ी', e:'🌽', b:'भुट्टा / मक्का (Corn)', s:'भुट्टा' }
-      ]},
-      fruits: { lang: 'hi-IN', pages: [
-        { t:'फल', e:'🍎', b:'सेब (Apple)', s:'सेब' }, { t:'फल', e:'🥭', b:'आम (Mango)', s:'आम' },
-        { t:'फल', e:'🍌', b:'केला (Banana)', s:'केला' }, { t:'फल', e:'🍇', b:'अंगूर (Grapes)', s:'अंगूर' },
-        { t:'फल', e:'🍊', b:'संतरा (Orange)', s:'संतरा' }, { t:'फल', e:'🍉', b:'तरबूज़ (Watermelon)', s:'तरबूज़' },
-        { t:'फल', e:'🍓', b:'स्ट्रॉबेरी', s:'स्ट्रॉबेरी' }, { t:'फल', e:'🍈', b:'पपीता (Papaya)', s:'पपीता' }
-      ]},
-      story: { lang: 'hi-IN', pages: [
-        { t:'1', e:'🐦☀️', b:'गर्मी का दिन था। एक कौआ बहुत प्यासा था।', s:'गर्मी का दिन था। एक कौआ बहुत प्यासा था।', isStory:true },
-        { t:'2', e:'🏺', b:'उसे एक घड़ा मिला, लेकिन पानी बहुत नीचे था।', s:'उसे एक घड़ा मिला, लेकिन पानी बहुत नीचे था।', isStory:true },
-        { t:'3', e:'🪨🐦', b:'कौए ने एक-एक करके छोटे कंकड़ घड़े में डाले।', s:'कौए ने एक-एक करके छोटे कंकड़ घड़े में डाले।', isStory:true },
-        { t:'4', e:'💧😊', b:'पानी ऊपर आ गया! कौए ने पानी पिया और उड़ गया।', s:'पानी ऊपर आ गया! कौए ने पानी पिया और उड़ गया। सीख: जहाँ चाह, वहाँ राह।', isStory:true }
-      ]}
-    };
-
-    let currentBookKey = 'hindi';
-    let currentPageIdx = 0;
-
-    function openBook(key) {
-      currentBookKey = key;
-      currentPageIdx = 0;
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.getElementById('reader').classList.add('active');
-      renderPage(false);
-    }
-
-    function backToShelf() {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.getElementById('shelf').classList.add('active');
-    }
-
-    function renderPage(autoSpeak = true) {
-      const book = books[currentBookKey];
-      const p = book.pages[currentPageIdx];
-      document.getElementById('pageNum').innerText = `पन्ना ${currentPageIdx + 1} / ${book.pages.length}`;
-      document.getElementById('pageTop').innerText = p.t;
-
-      const vis = document.getElementById('pageVisual');
-      if (p.color) {
-        vis.innerHTML = `<div class="color-circle" style="background:${p.color};"></div>`;
-      } else {
-        vis.innerHTML = `<div class="big-emoji">${p.e}</div>`;
-      }
-
-      const bottomEl = document.getElementById('pageBottom');
-      bottomEl.innerText = p.b;
-      bottomEl.className = p.isStory ? 'story-text' : 'big-word';
-      document.getElementById('pageSub').innerText = p.sub || '';
-
-      document.getElementById('prevBtn').disabled = currentPageIdx === 0;
-      document.getElementById('nextBtn').disabled = currentPageIdx === book.pages.length - 1;
-      if (autoSpeak) speak(p.s, book.lang);
-    }
-
-    function turnPage(dir) {
-      const book = books[currentBookKey];
-      const nextIdx = currentPageIdx + dir;
-      if (nextIdx < 0 || nextIdx >= book.pages.length) return;
-      const pageEl = document.getElementById('bookPage');
-      playFlipSound();
-      pageEl.classList.add(dir > 0 ? 'flip-next' : 'flip-prev');
-      setTimeout(() => {
-        currentPageIdx = nextIdx;
-        renderPage(true);
-        pageEl.classList.remove('flip-next', 'flip-prev');
-      }, 220);
-    }
-
-    function speakCurrentPage() {
-      const book = books[currentBookKey];
-      speak(book.pages[currentPageIdx].s, book.lang);
-    }
-
-    let startX = 0;
-    const bookEl = document.getElementById('bookPage');
-    bookEl.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
-    bookEl.addEventListener('touchend', e => {
-      const diff = e.changedTouches[0].screenX - startX;
-      if (diff < -50) turnPage(1);
-      if (diff > 50) turnPage(-1);
-    }, { passive: true });
-
-    function openTab(id, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-      if (id === 'math') loadMath();
-    }
-
-    function loadMath() {
-      const a = Math.floor(Math.random() * 10) + 1;
-      const b = Math.floor(Math.random() * 10) + 1;
-      const isAdd = Math.random() > 0.3;
-      const n1 = isAdd ? a : Math.max(a, b);
-      const n2 = isAdd ? b : Math.min(a, b);
-      const ans = isAdd ? n1 + n2 : n1 - n2;
-      document.getElementById('mathQuestion').innerText = `${n1} ${isAdd ? '+' : '-'} ${n2} = ?`;
-      document.getElementById('mathFeedback').innerText = '';
-
-      let opts = new Set([ans]);
-      while (opts.size < 4) {
-        let w = ans + Math.floor(Math.random() * 7) - 3;
-        if (w >= 0) opts.add(w);
-      }
-
-      const box = document.getElementById('mathOptions');
-      box.innerHTML = '';
-      Array.from(opts).sort(() => Math.random() - 0.5).forEach(opt => {
-        const btn = document.createElement('button');
-        btn.className = 'opt-btn';
-        btn.innerText = opt;
-        btn.onclick = () => {
-          document.querySelectorAll('#mathOptions .opt-btn').forEach(b => b.disabled = true);
-          if (opt === ans) {
-            btn.classList.add('correct');
-            document.getElementById('mathFeedback').innerText = '🎉 शाबाश! बिल्कुल सही (+10 स्टार्स)';
-            stars += 10; correctTotal += 1;
-            localStorage.setItem('np_stars', stars);
-            localStorage.setItem('np_correct', correctTotal);
-            refreshScores();
-            speak('शाबाश! बिल्कुल सही', 'hi-IN');
-          } else {
-            btn.classList.add('wrong');
-            document.getElementById('mathFeedback').innerText = '😊 सही जवाब है: ' + ans;
-            speak('सही जवाब है ' + ans, 'hi-IN');
-          }
-        };
-        box.appendChild(btn);
-      });
-    }
-
-    let lockAns = 12;
-    let breakTimerId = null;
-
-    function openParentLock() {
-      const a = Math.floor(Math.random() * 6) + 5;
-      const b = Math.floor(Math.random() * 6) + 4;
-      lockAns = a + b;
-      document.getElementById('lockQuestion').innerText = `${a} + ${b} = ?`;
-      document.getElementById('lockAnswer').value = '';
-      document.getElementById('lockScreen').style.display = 'block';
-      document.getElementById('parentPanel').style.display = 'none';
-      document.getElementById('parentModal').classList.add('open');
-    }
-
-    function checkParentLock() {
-      if (Number(document.getElementById('lockAnswer').value) === lockAns) {
-        document.getElementById('lockScreen').style.display = 'none';
-        document.getElementById('parentPanel').style.display = 'block';
-      } else {
-        alert('गलत जवाब! कृपया दोबारा प्रयास करें।');
-      }
-    }
-
-    function closeParentModal() {
-      document.getElementById('parentModal').classList.remove('open');
-    }
-
-    function startBreakTimer(minutes) {
-      if (breakTimerId) clearTimeout(breakTimerId);
-      document.getElementById('timerStatus').innerText = `✅ ${minutes} मिनट का टाइमर चालू है!`;
-      breakTimerId = setTimeout(() => {
-        closeParentModal();
-        document.getElementById('breakModal').classList.add('open');
-        speak('शाबाश! आज की पढ़ाई पूरी हुई। अब फोन मम्मी या पापा को दे दो और बाहर जाकर खेलो।', 'hi-IN');
-      }, minutes * 60 * 1000);
-    }
-  </script>
-</body>
-</html>
+    <p>किताब की तरह पन्ना पलट
