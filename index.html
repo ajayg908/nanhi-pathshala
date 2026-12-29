@@ -658,6 +658,14 @@
     function openBook(key) {
       currentBookKey = key;
       currentPageIdx = 0;
+
+      // 📊 हर किताब खुलने की अलग ट्रैकिंग Google Analytics में भेजें
+      if (typeof gtag === 'function') {
+        gtag('event', 'book_open', {
+          book_name: key
+        });
+      }
+
       document.body.classList.add('reading-mode');
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
       document.getElementById('reader').classList.add('active');
@@ -831,6 +839,13 @@
         document.getElementById('breakModal').classList.add('open');
         speak('शाबाश! आज की पढ़ाई पूरी हुई। अब फोन मम्मी या पापा को दे दो और बाहर जाकर खेलो।', 'hi-IN');
       }, minutes * 60 * 1000);
+    }
+
+    // 📶 ऑफ़लाइन (Service Worker) रजिस्ट्रेशन
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
   </script>
 </body>
