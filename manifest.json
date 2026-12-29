@@ -1,7 +1,9 @@
 {
   "name": "नन्ही पाठशाला - खेल-खेल में सीखें",
   "short_name": "नन्ही पाठशाला",
+  "description": "2 से 10 साल के बच्चों के लिए बिना विज्ञापन वाला 3D लर्निंग ऐप",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#fff8eb",
   "theme_color": "#ff6b6b",
