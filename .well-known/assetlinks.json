@@ -1,1 +1,8 @@
-
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.ajayg908.twa",
+        "sha256_cert_fingerprints": ["A7:55:22:7B:C6:FD:C9:86:F4:00:AC:F6:F1:28:48:A1:05:86:62:D9:65:4B:8A:03:24:24:E8:9C:A2:3D:4F:32"]
+      }
+    }]
