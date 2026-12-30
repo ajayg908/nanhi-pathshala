@@ -848,5 +848,224 @@
       });
     }
   </script>
+  <!-- Nanhi Pathshala: Hybrid Online (YouTube) + Offline (Read & Listen) Section -->
+<section id="mediaSection" style="padding: 16px; font-family: sans-serif; max-width: 900px; margin: auto;">
+  <h2 style="text-align: center; color: #ff5722; margin-bottom: 10px;">
+    🎬 कविताएँ और कहानियाँ
+  </h2>
+
+  <!-- Tabs: Kavita / Kahani -->
+  <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 16px;">
+    <button id="npTabKavita" onclick="npSwitchTab('kavita')" style="padding: 10px 20px; border: none; border-radius: 25px; background: #ff5722; color: #fff; font-weight: bold; cursor: pointer;">
+      🎵 कविताएँ
+    </button>
+    <button id="npTabKahani" onclick="npSwitchTab('kahani')" style="padding: 10px 20px; border: none; border-radius: 25px; background: #e0e0e0; color: #333; font-weight: bold; cursor: pointer;">
+      📖 कहानियाँ
+    </button>
+  </div>
+
+  <!-- Cards Grid -->
+  <div id="npCardGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;"></div>
+</section>
+
+<!-- Popup Player (Online Video + Offline Read & Listen) -->
+<div id="npModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 10000; align-items: center; justify-content: center; padding: 14px;">
+  <div style="background: #fff; width: 100%; max-width: 680px; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; max-height: 92vh;">
+    
+    <!-- Header -->
+    <div style="background: #ff5722; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+      <strong id="npModalTitle" style="font-size: 16px;"></strong>
+      <button onclick="npCloseModal()" style="background: rgba(255,255,255,0.25); color: #fff; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 18px; font-weight: bold; cursor: pointer;">✕</button>
+    </div>
+
+    <!-- Mode Switch Buttons -->
+    <div style="display: flex; gap: 8px; padding: 10px 14px; background: #fff3e0; justify-content: center;">
+      <button id="npModeReadBtn" onclick="npSetMode('read')" style="flex: 1; padding: 8px; border: none; border-radius: 20px; background: #ff9800; color: #fff; font-weight: bold; cursor: pointer;">
+        📖 पढ़ें और सुनें (ऑफ़लाइन)
+      </button>
+      <button id="npModeVideoBtn" onclick="npSetMode('video')" style="flex: 1; padding: 8px; border: none; border-radius: 20px; background: #e0e0e0; color: #333; font-weight: bold; cursor: pointer;">
+        📺 वीडियो देखें (ऑनलाइन)
+      </button>
+    </div>
+
+    <!-- Read & Listen View (Works Offline) -->
+    <div id="npReadView" style="padding: 18px; overflow-y: auto; text-align: center;">
+      <div id="npModalEmoji" style="font-size: 64px; margin-bottom: 10px;"></div>
+      <div id="npModalText" style="font-size: 18px; line-height: 1.7; color: #222; white-space: pre-line; margin-bottom: 18px;"></div>
+      <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+        <button onclick="npSpeakText()" style="background: #4caf50; color: #fff; border: none; border-radius: 25px; padding: 10px 20px; font-size: 15px; font-weight: bold; cursor: pointer;">
+          🔊 सुनें
+        </button>
+        <button onclick="npStopSpeech()" style="background: #f44336; color: #fff; border: none; border-radius: 25px; padding: 10px 20px; font-size: 15px; font-weight: bold; cursor: pointer;">
+          ⏹ रोकें
+        </button>
+      </div>
+    </div>
+
+    <!-- YouTube Video View (Works Online) -->
+    <div id="npVideoView" style="display: none; padding: 12px; background: #000;">
+      <div id="npVideoMsg" style="display: none; color: #fff; text-align: center; padding: 30px 10px; font-size: 15px;"></div>
+      <div id="npIframeWrap" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;">
+        <iframe id="npYtPlayer" width="100%" height="100%" src="" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // यहाँ अपनी 30 कविताएँ जोड़ें (videoId खाली छोड़ने पर भी ऑफ़लाइन मोड काम करेगा)
+  const npKavitaData = [
+    {
+      title: "1. मछली जल की रानी है",
+      emoji: "🐟",
+      videoId: "", // यहाँ YouTube Video ID डालें (जैसे: "AbCdEf12345")
+      text: "मछली जल की रानी है,\nजीवन उसका पानी है।\nहाथ लगाओ तो डर जाएगी,\nबाहर निकालो तो मर जाएगी।\nपानी में डालो तो तैर जाएगी।"
+    },
+    {
+      title: "2. चंदा मामा दूर के",
+      emoji: "🌙",
+      videoId: "",
+      text: "चंदा मामा दूर के,\nपुए पकाएँ बूर के।\nआप खाएँ थाली में,\nमुन्ने को दें प्याली में।\nप्याली गई टूट,\nमुन्ना गया रूठ।"
+    },
+    {
+      title: "3. हाथी राजा कहाँ चले",
+      emoji: "🐘",
+      videoId: "",
+      text: "हाथी राजा कहाँ चले,\nसूँड़ हिलाकर कहाँ चले।\nमेरे घर भी आओ न,\nहलवा पूड़ी खाओ न।\nआओ बैठो कुर्सी पर,\nकुर्सी बोली चटर-पटर।"
+    }
+    // इसी तरह कॉमा (,) लगाकर 30 कविताएँ जोड़ सकते हैं
+  ];
+
+  // यहाँ अपनी 30 कहानियाँ जोड़ें
+  const npKahaniData = [
+    {
+      title: "1. प्यासा कौवा",
+      emoji: "🐦",
+      videoId: "",
+      text: "एक बार एक कौवा बहुत प्यासा था। उसे एक घड़ा मिला जिसमें पानी बहुत नीचे था। कौवे ने दिमाग लगाया और एक-एक करके घड़े में कंकड़ डाले। पानी ऊपर आ गया। कौवे ने पानी पिया और उड़ गया।\n\nसीख: जहाँ चाह, वहाँ राह।"
+    },
+    {
+      title: "2. कछुआ और खरगोश",
+      emoji: "🐢",
+      videoId: "",
+      text: "एक खरगोश को अपनी तेज़ दौड़ पर घमंड था। उसने कछुए से दौड़ लगाई। रास्ते में खरगोश सो गया, लेकिन कछुआ धीरे-धीरे लगातार चलता रहा और जीत गया।\n\nसीख: लगातार मेहनत करने से जीत मिलती है।"
+    },
+    {
+      title: "3. शेर और चूहा",
+      emoji: "🦁",
+      videoId: "",
+      text: "एक सोते हुए शेर पर छोटा चूहा कूद गया। शेर को गुस्सा आया पर चूहे के माफ़ी माँगने पर उसने छोड़ दिया। कुछ दिन बाद शेर जाल में फँस गया। चूहे ने अपने दाँतों से जाल काटकर शेर को बचा लिया।\n\nसीख: छोटा हो या बड़ा, हर कोई काम आता है।"
+    }
+    // इसी तरह कॉमा (,) लगाकर 30 कहानियाँ जोड़ सकते हैं
+  ];
+
+  let npCurrentItem = null;
+
+  function npSwitchTab(type) {
+    const grid = document.getElementById('npCardGrid');
+    const tabK = document.getElementById('npTabKavita');
+    const tabS = document.getElementById('npTabKahani');
+    const list = type === 'kavita' ? npKavitaData : npKahaniData;
+
+    tabK.style.background = type === 'kavita' ? '#ff5722' : '#e0e0e0';
+    tabK.style.color = type === 'kavita' ? '#fff' : '#333';
+    tabS.style.background = type === 'kahani' ? '#ff5722' : '#e0e0e0';
+    tabS.style.color = type === 'kahani' ? '#fff' : '#333';
+
+    grid.innerHTML = list.map((item, idx) => `
+      <div onclick="npOpenItem('${type}', ${idx})" style="background: #fff; border-radius: 14px; padding: 14px 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); text-align: center; cursor: pointer;">
+        <div style="font-size: 42px; margin-bottom: 6px;">${item.emoji}</div>
+        <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 4px;">${item.title}</div>
+        <div style="font-size: 11px; color: #666;">${item.videoId ? '📺 वीडियो + 🔊 ऑडियो' : '🔊 ऑफ़लाइन पढ़ें-सुनें'}</div>
+      </div>
+    `).join('');
+  }
+
+  function npOpenItem(type, index) {
+    npCurrentItem = type === 'kavita' ? npKavitaData[index] : npKahaniData[index];
+    document.getElementById('npModalTitle').textContent = npCurrentItem.title;
+    document.getElementById('npModalEmoji').textContent = npCurrentItem.emoji;
+    document.getElementById('npModalText').textContent = npCurrentItem.text;
+    document.getElementById('npModal').style.display = 'flex';
+
+    // अगर इंटरनेट है और YouTube Video ID डाला गया है तो वीडियो खुलेगा, वरना ऑफ़लाइन Read & Listen
+    if (navigator.onLine && npCurrentItem.videoId) {
+      npSetMode('video');
+    } else {
+      npSetMode('read');
+    }
+  }
+
+  function npSetMode(mode) {
+    npStopSpeech();
+    const readView = document.getElementById('npReadView');
+    const videoView = document.getElementById('npVideoView');
+    const readBtn = document.getElementById('npModeReadBtn');
+    const videoBtn = document.getElementById('npModeVideoBtn');
+    const ytPlayer = document.getElementById('npYtPlayer');
+    const videoMsg = document.getElementById('npVideoMsg');
+    const iframeWrap = document.getElementById('npIframeWrap');
+
+    if (mode === 'read') {
+      ytPlayer.src = '';
+      readView.style.display = 'block';
+      videoView.style.display = 'none';
+      readBtn.style.background = '#ff9800';
+      readBtn.style.color = '#fff';
+      videoBtn.style.background = '#e0e0e0';
+      videoBtn.style.color = '#333';
+    } else {
+      readView.style.display = 'none';
+      videoView.style.display = 'block';
+      readBtn.style.background = '#e0e0e0';
+      readBtn.style.color = '#333';
+      videoBtn.style.background = '#ff5722';
+      videoBtn.style.color = '#fff';
+
+      if (!navigator.onLine) {
+        iframeWrap.style.display = 'none';
+        videoMsg.style.display = 'block';
+        videoMsg.textContent = 'अभी इंटरनेट बंद है। कृपया "पढ़ें और सुनें (ऑफ़लाइन)" बटन दबाएँ।';
+      } else if (!npCurrentItem.videoId) {
+        iframeWrap.style.display = 'none';
+        videoMsg.style.display = 'block';
+        videoMsg.textContent = 'इस कविता/कहानी का YouTube वीडियो ID अभी जोड़ा नहीं गया है। तब तक "पढ़ें और सुनें (ऑफ़लाइन)" का आनंद लें।';
+      } else {
+        videoMsg.style.display = 'none';
+        iframeWrap.style.display = 'block';
+        ytPlayer.src = `https://www.youtube.com/embed/${npCurrentItem.videoId}?autoplay=1&rel=0`;
+      }
+    }
+  }
+
+  function npSpeakText() {
+    if (!npCurrentItem || !('speechSynthesis' in window)) {
+      alert('आपके ब्राउज़र में बोलकर पढ़ने की सुविधा उपलब्ध नहीं है।');
+      return;
+    }
+    npStopSpeech();
+    const utter = new SpeechSynthesisUtterance(npCurrentItem.text);
+    utter.lang = 'hi-IN';
+    utter.rate = 0.9; // बच्चों के लिए साफ़ और थोड़ा धीमा
+    window.speechSynthesis.speak(utter);
+  }
+
+  function npStopSpeech() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function npCloseModal() {
+    npStopSpeech();
+    document.getElementById('npYtPlayer').src = '';
+    document.getElementById('npModal').style.display = 'none';
+  }
+
+  // शुरुआत में कविताएँ दिखाएँ
+  npSwitchTab('kavita');
+</script>
+
 </body>
 </html>
